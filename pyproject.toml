@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+# Scripts de test manuels de l'API Notion, hors application
+extend-exclude = ["test_notion.py", "test_del_notion.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]   # erreurs pycodestyle, pyflakes, tri des imports
+ignore = ["E741"]          # noms ambigus (ex: variable 'l') tolérés
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: tests touchant de vraies APIs (RUN_INTEGRATION=1)"]
